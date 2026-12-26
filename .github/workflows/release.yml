@@ -5,6 +5,7 @@ on:
     tags:
     - '*'
   workflow_dispatch:
+  pull_request:
 
 
 jobs:
@@ -65,6 +66,7 @@ jobs:
 
   release:
     name: Publish distribution 📦 to PyPI
+    if: github.event_name != 'pull_request'
     needs: [build_wheels, build_sdist]
     runs-on: ubuntu-latest
     steps:
