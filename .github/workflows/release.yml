@@ -5,6 +5,7 @@ on:
     tags:
     - '*'
   workflow_dispatch:
+  pull_request:
 
 
 jobs:
@@ -16,9 +17,8 @@ jobs:
         include:
           - os: ubuntu-latest
           - os: ubuntu-24.04-arm
-            architectures: auto armv7l
-          - os: macos-15-intel
-          - os: macos-15 # arm64
+            architectures: auto
+          - os: ubuntu-24.04-riscv
           - os: windows-latest
           - os: windows-11-arm
       fail-fast: false
@@ -64,6 +64,7 @@ jobs:
 
   release:
     name: Publish distribution 📦 to PyPI
+    if: github.event_name != 'pull_request'
     needs: [build_wheels, build_sdist]
     runs-on: ubuntu-latest
     steps:
